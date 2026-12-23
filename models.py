@@ -1,7 +1,4 @@
 import numpy as np
-import csv
-
-
 class Person:
     def __init__(self, name):
         self.name = name
@@ -51,13 +48,9 @@ class Student(Person):
             return 'F'
 
     @classmethod
-    def create_students(cls):
-        with open('data/students.csv', 'r') as f:
-            reader = csv.reader(f)
-            next(reader)
-            for row in reader:
-                scores = [int(x) for x in row[2:]]
-                yield cls(int(row[0]), row[1], scores)
+    def from_row(cls, row):
+        score = [int(x) for x in row[2:]]
+        return cls(int(row[0]), row[1], score)
 
 
 if __name__ == "__main__":
@@ -68,5 +61,7 @@ if __name__ == "__main__":
     print(a < n)
     for student in sorted([a, b, n], reverse=True):
         print(student)
-    for s in Student.create_students():
-        print(s)
+
+
+
+
