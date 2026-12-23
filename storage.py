@@ -1,4 +1,5 @@
 from models import Student
+from utils import log
 import csv
 import json
 import os
@@ -11,6 +12,7 @@ def read_file(path):
                 yield row
     except FileNotFoundError:
         print("File not found")
+@log
 def load_students(path):
     students = []
     for line_num,row in enumerate(read_file(path),start=2):
