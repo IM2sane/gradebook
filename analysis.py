@@ -31,7 +31,7 @@ if __name__=="__main__":
     for subject,average in zip(classroom.SUBJECTS,classroom.subject_averages()):
         print(f"{subject}: {average:.2f}")
     print("\ncalculating each subject's max among all student\n")
-    for subject,max in zip(classroom.SUBJECTS,classroom.subject_max()):
+    for subject,highest in zip(classroom.SUBJECTS,classroom.subject_max()):
         print(f"{subject}: {max:.2f}")
     print("\ncalculating each students average!\n")
     for student,avg in zip(classroom.students,classroom.student_averages()):
