@@ -23,6 +23,14 @@ class Classroom:
     def student_max(self):
         stud_max=np.max(self.score_matrix(),axis=1)
         return stud_max
+    def top_student(self):
+        top_stud=np.argmax(self.student_averages())
+        return self.students[top_stud]
+    def hardest_subject(self):
+        hardest=np.argmin(self.subject_averages())
+        return Classroom.SUBJECTS[hardest]
+
+
 if __name__=="__main__":
     classroom=Classroom(load_students('data/students.csv'))
     print (len(classroom))
@@ -32,7 +40,11 @@ if __name__=="__main__":
         print(f"{subject}: {average:.2f}")
     print("\ncalculating each subject's max among all student\n")
     for subject,highest in zip(classroom.SUBJECTS,classroom.subject_max()):
-        print(f"{subject}: {max:.2f}")
+        print(f"{subject}: {highest:.2f}")
     print("\ncalculating each students average!\n")
     for student,avg in zip(classroom.students,classroom.student_averages()):
         print(f"{student.name} : {avg:.2f}")
+    x=classroom.top_student()
+    print(x)
+    y=classroom.hardest_subject()
+    print(y)
