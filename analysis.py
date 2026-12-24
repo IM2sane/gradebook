@@ -30,6 +30,10 @@ class Classroom:
         hardest=np.argmin(self.subject_averages())
         return Classroom.SUBJECTS[hardest]
 
+    def below_average(self):
+        avgs = self.student_averages()
+        mask = avgs < avgs.mean()
+        return [student for student, is_below in zip(self.students, mask) if is_below]
 
 if __name__=="__main__":
     classroom=Classroom(load_students('data/students.csv'))
@@ -48,3 +52,5 @@ if __name__=="__main__":
     print(x)
     y=classroom.hardest_subject()
     print(y)
+    for i in classroom.below_average():
+        print(i)
