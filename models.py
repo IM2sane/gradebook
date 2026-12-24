@@ -6,14 +6,12 @@ class Person:
     @property
     def name(self):
         return self._name
-
     @name.setter
     def name(self, value):
         if type(value) is not str or value == "":
             raise TypeError("name must be a valid string input")
         else:
             self._name = value
-
 
 class Student(Person):
     def __init__(self, id, name, scores):
